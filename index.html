@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zapp Foods</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0b;--card:#171717;--line:#2b2b2b;--y:#ffc61a;--y2:#ff9d00;--t:#fff;--m:#a0a0a0}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{color:var(--t);font:500 15px Archivo,system-ui,sans-serif;min-height:100vh;padding-bottom:120px;position:relative;
+background:
+ radial-gradient(circle at 90% -5%,rgba(255,198,26,.30),transparent 42%),
+ radial-gradient(circle at -10% 38%,rgba(255,157,0,.12),transparent 40%),
+ radial-gradient(circle at 110% 85%,rgba(255,198,26,.10),transparent 45%),
+ repeating-linear-gradient(135deg,rgba(255,255,255,.028) 0 2px,transparent 2px 16px),
+ var(--bg);background-attachment:fixed}
+body::before{content:"";position:fixed;right:-40px;top:140px;width:260px;height:340px;opacity:.06;pointer-events:none;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cpath fill='%23ffc61a' d='M60 0 5 80h38L30 140 95 55H55z'/%3E%3C/svg%3E") center/contain no-repeat}
+header{position:relative;padding:calc(20px + env(safe-area-inset-top,0px)) 18px 14px;overflow:hidden}
+header::after{content:"";position:absolute;left:-10px;right:-10px;bottom:0;height:5px;background:linear-gradient(90deg,var(--y),var(--y2) 60%,transparent);transform:skewX(-30deg)}
+.crown{font-size:20px;display:block;margin-bottom:2px}
+h1{font:34px/1 "Archivo Black",Impact,sans-serif;transform:skew(-7deg);letter-spacing:-.5px}
+h1 b{color:var(--y);display:block;text-shadow:0 0 24px rgba(255,198,26,.45)}
+.tag{margin-top:8px;letter-spacing:.35em;font-size:11px;color:var(--m);text-transform:uppercase}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chips span{font-size:12px;padding:5px 10px;border-radius:14px;background:rgba(255,198,26,.12);border:1px solid rgba(255,198,26,.35);color:var(--y)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:1px solid var(--line);background:rgba(23,23,23,.9);color:var(--t);padding:9px 15px;border-radius:22px;font:inherit;transition:.15s}
+nav button.on{background:linear-gradient(135deg,var(--y),var(--y2));color:#000;border-color:transparent;font-weight:700;box-shadow:0 4px 18px rgba(255,198,26,.35)}
+.item{display:flex;align-items:center;gap:12px;margin:10px 16px;padding:12px;background:linear-gradient(160deg,rgba(30,30,30,.95),rgba(18,18,18,.95));border:1px solid var(--line);border-radius:16px;position:relative;overflow:hidden}
+.item.has{border-color:rgba(255,198,26,.6);box-shadow:0 0 0 1px rgba(255,198,26,.25),0 8px 24px rgba(255,198,26,.08)}
+.ico{flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle,rgba(255,198,26,.28),rgba(255,198,26,.04) 70%);border:1px solid rgba(255,198,26,.25)}
+.info{flex:1;min-width:0}
+.info small{display:block;color:var(--y);font:700 15px Archivo;margin-top:3px}
+.badge{position:absolute;top:0;right:0;font-size:10px;font-weight:700;background:var(--y);color:#000;padding:3px 9px;border-bottom-left-radius:10px;letter-spacing:.05em}
+.q{display:flex;align-items:center;gap:10px}
+.q span{min-width:14px;text-align:center;font-weight:700}
+.q button{width:36px;height:36px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--y),var(--y2));color:#000;font:700 21px/1 Archivo;transition:transform .1s}
+.q button:active{transform:scale(.88)}
+.q button.m{background:#2b2b2b;color:var(--t)}
+#cart{display:none;margin:18px 16px 0;padding:16px;border-radius:18px;background:rgba(23,23,23,.92);border:1px solid var(--line)}
+#cart.show{display:block}
+#cart h2{font:15px "Archivo Black",sans-serif;color:var(--y);margin:0 0 10px;letter-spacing:.04em}
+#cart h2.s{margin-top:16px}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row.t{border:0;font-size:17px;padding-top:10px}
+input{width:100%;padding:13px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:#101010;color:var(--t);font:inherit;outline:0}
+input:focus{border-color:var(--y)}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 35%)}
+#go{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--y),var(--y2));color:#000;font:16px "Archivo Black",sans-serif;box-shadow:0 8px 28px rgba(255,198,26,.35);transition:.15s}
+#go:disabled{background:#262626;color:#777;box-shadow:none}
+footer{text-align:center;color:var(--m);font-size:12px;margin-top:26px;letter-spacing:.12em}
+</style>
+</head>
+<body>
+<header>
+  <span class="crown">👑</span>
+  <h1>ZAPP<b>FOODS</b></h1>
+  <p class="tag">Taste the energy</p>
+  <div class="chips"><span>⚡ Tez yetkazish</span><span>🔥 Issiq va yangi</span></div>
+</header>
+<nav id="tabs"></nav>
+<div id="list"></div>
+<div id="cart">
+  <h2>🛒 SAVATINGIZ</h2>
+  <div id="lines"></div>
+  <h2 class="s">📝 IZOH</h2>
+  <input id="note" maxlength="200" placeholder="Izoh (ixtiyoriy)">
+  <p style="color:var(--m);font-size:13px">Manzil va to'lov turi keyingi qadamda botda so'raladi.</p>
+</div>
+<footer>ZAPP FOODS — MORE THAN JUST FOOD</footer>
+<div id="bar"><button id="go" disabled>Savat bo'sh</button></div>
+<script>
+const ICON={"Burgerlar":"🍔","Lavash":"🌯","Hot-Dog":"🌭","Fri":"🍟","Pitsa":"🍕","Ichimliklar":"🥤"};
+let MENU={};
+const tg=window.Telegram.WebApp;tg.ready();tg.expand();
+try{tg.setHeaderColor("#0b0b0b");tg.setBackgroundColor("#0b0b0b")}catch(e){}
+const $=id=>document.getElementById(id);
+const cart={};let cat="";
+const money=v=>"$"+(v/100).toFixed(2);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const icon=c=>ICON[c]||"🍽";
+
+function tabs(){
+  $("tabs").innerHTML=Object.keys(MENU).map((c,i)=>`<button class="${c===cat?"on":""}" data-i="${i}">${icon(c)} ${esc(c)}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{cat=Object.keys(MENU)[+b.dataset.i];render()});
+}
+function list(){
+  $("list").innerHTML=(MENU[cat]||[]).map(p=>{
+    const q=cart[p.id]?.q||0;
+    return `<div class="item ${q?"has":""}">${p.top?'<span class="badge">⚡ TOP</span>':""}
+    <div class="ico">${icon(cat)}</div>
+    <div class="info">${esc(p.name)}<small>${money(p.price)}</small></div>
+    <div class="q">${q?`<button class="m" data-id="${p.id}" data-d="-1">−</button><span>${q}</span>`:""}
+    <button data-id="${p.id}" data-d="1">+</button></div></div>`}).join("");
+  $("list").querySelectorAll("button").forEach(b=>b.onclick=()=>change(+b.dataset.id,+b.dataset.d));
+}
+function change(id,d){
+  const p=MENU[cat].find(x=>x.id===id);
+  const q=Math.min((cart[id]?.q||0)+d,50);
+  if(q<=0)delete cart[id];else cart[id]={id,n:p.name,p:p.price,q};
+  try{tg.HapticFeedback.selectionChanged()}catch(e){}
+  render();
+}
+function summary(){
+  const items=Object.values(cart);
+  const total=items.reduce((s,i)=>s+i.p*i.q,0);
+  const count=items.reduce((s,i)=>s+i.q,0);
+  $("cart").classList.toggle("show",count>0);
+  $("lines").innerHTML=items.map(i=>`<div class="row"><span>${i.q} × ${esc(i.n)}</span><span>${money(i.p*i.q)}</span></div>`).join("")+
+    (count?`<div class="row t"><b>Jami</b><b style="color:var(--y)">${money(total)}</b></div>`:"");
+  $("go").disabled=!count;
+  $("go").textContent=count?`BUYURTMA BERISH · ${money(total)}`:"Savat bo'sh";
+  return items;
+}
+function render(){tabs();list();summary()}
+$("go").onclick=()=>{
+  tg.sendData(JSON.stringify({note:$("note").value.trim(),items:summary().map(i=>[i.id,i.q])}));
+};
+fetch("/api/menu").then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{MENU=m;cat=Object.keys(m)[0]||"";render()})
+  .catch(()=>{$("list").innerHTML='<p style="margin:20px;text-align:center">Menyu yuklanmadi. Yopib, qayta oching.</p>'});
+</script>
+</body>
+</html>
